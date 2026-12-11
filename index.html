@@ -35,10 +35,7 @@
       btn.disabled = true; btn.innerText = "Memuat iklan..."; msg.innerText = "";
       window.Ad.show().then(() => {
         msg.innerText = "✅ Selesai! Mengklaim saldo...";
-        if (kode) {
-          window.Telegram.WebApp.openTelegramLink("https://t." + "me/cuannonton2026_bot?start=" + kode);
-          setTimeout(() => window.Telegram.WebApp.close(), 1000);
-        }
+        window.Telegram.WebApp.sendData(kode || "klaim_sukses");
       }).catch(() => {
         msg.style.color = "#ff5252";
         msg.innerText = "❌ Iklan gagal dimuat atau ditutup. Coba lagi.";
