@@ -26,13 +26,15 @@
     const tg = window.Telegram.WebApp;
     tg.ready();
     tg.expand();
-
-    function klaimBerhasil() {
+        function klaimBerhasil() {
       document.getElementById('msg').style.color = "#4caf50";
       document.getElementById('msg').innerText = "✅ Selesai! Mengklaim saldo...";
-      tg.sendData("klaim_sukses");
+      const kode = new URLSearchParams(window.location.search).get('kode');
+      if (kode) {
+        tg.openTelegramLink("https://t." + "me/cuannonton2026_bot?start=" + kode);
+        setTimeout(() => tg.close(), 800);
+      }
     }
-
     function putar() {
       const btn = document.getElementById('btn');
       const msg = document.getElementById('msg');
