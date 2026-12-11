@@ -4,11 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tonton Iklan</title>
-  <script>
-    document.write('<scr'+'ipt src="https://tele'+'gram.org/js/telegram-web-app.js"></scr'+'ipt>');
-    document.write('<scr'+'ipt src="https://sad.ads'+'gram.ai/js/sad.min.js"></scr'+'ipt>');
-    document.write('<scr'+'ipt src="//lib'+'https://tl.com" data-zone="12471316" data-sdk="show_12471316"></scr'+'ipt>');
-  </script>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
+  <script src="https://libtl.com/sdk.js" data-zone="12471316" data-sdk="show_12471316"></script>
   <style>
     body { font-family: sans-serif; background: #121212; color: #fff; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; text-align: center; }
     .box { background: #1e1e1e; padding: 25px; border-radius: 15px; width: 85%; max-width: 320px; }
@@ -25,16 +23,14 @@
     <div id="msg"></div>
   </div>
   <script>
-    window.onload = function() {
-      const tg = window.Telegram.WebApp;
-      tg.ready(); tg.expand();
-      window.Ad = window.Adsgram.init({ blockId: "64886" });
-    };
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+    tg.expand();
 
     function klaimBerhasil() {
       document.getElementById('msg').style.color = "#4caf50";
       document.getElementById('msg').innerText = "✅ Selesai! Mengklaim saldo...";
-      window.Telegram.WebApp.sendData("klaim_sukses");
+      tg.sendData("klaim_sukses");
     }
 
     function putar() {
@@ -45,28 +41,37 @@
       msg.innerText = "";
 
       // 1. Coba putar iklan utama (Adsgram)
-      window.Ad.show().then(() => {
-        klaimBerhasil();
-      }).catch(() => {
-        // 2. Jika Adsgram kosong/jeda, otomatis alihkan ke Monetag!
-        msg.style.color = "#ffeb3b";
-        msg.innerText = "Memutar server iklan cadangan...";
-        if (typeof window.show_12471316 === 'function') {
-          window.show_12471316().then(() => {
-            klaimBerhasil();
-          }).catch(() => {
-            msg.style.color = "#ff5252";
-            msg.innerText = "❌ Iklan ditutup sebelum selesai atau server penuh. Coba lagi.";
-            btn.disabled = false;
-            btn.innerText = "▶️ Coba Lagi";
-          });
-        } else {
+      if (window.Adsgram) {
+        const Ad = window.Adsgram.init({ blockId: "64886" });
+        Ad.show().then(() => {
+          klaimBerhasil();
+        }).catch(() => {
+          jalankanCadangan(btn, msg);
+        });
+      } else {
+        jalankanCadangan(btn, msg);
+      }
+    }
+
+    function jalankanCadangan(btn, msg) {
+      // 2. Jika Adsgram kosong/gagal, putar iklan cadangan Monetag!
+      msg.style.color = "#ffeb3b";
+      msg.innerText = "Memutar server iklan cadangan...";
+      if (typeof window.show_12471316 === 'function') {
+        window.show_12471316().then(() => {
+          klaimBerhasil();
+        }).catch(() => {
           msg.style.color = "#ff5252";
-          msg.innerText = "❌ Server iklan sedang sibuk. Coba lagi sebentar.";
+          msg.innerText = "❌ Iklan ditutup sebelum selesai atau server penuh. Coba lagi.";
           btn.disabled = false;
           btn.innerText = "▶️ Coba Lagi";
-        }
-      });
+        });
+      } else {
+        msg.style.color = "#ff5252";
+        msg.innerText = "❌ Server iklan sedang memuat. Tunggu 5 detik lalu coba lagi.";
+        btn.disabled = false;
+        btn.innerText = "▶️ Coba Lagi";
+      }
     }
   </script>
 </body>
