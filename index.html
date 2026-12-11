@@ -7,18 +7,20 @@
   <script>
     document.write('<scr'+'ipt src="https://tele'+'gram.org/js/telegram-web-app.js"></scr'+'ipt>');
     document.write('<scr'+'ipt src="https://sad.ads'+'gram.ai/js/sad.min.js"></scr'+'ipt>');
+    document.write('<scr'+'ipt src="//lib'+'https://tl.com" data-zone="12471316" data-sdk="show_12471316"></scr'+'ipt>');
   </script>
   <style>
     body { font-family: sans-serif; background: #121212; color: #fff; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; text-align: center; }
     .box { background: #1e1e1e; padding: 25px; border-radius: 15px; width: 85%; max-width: 320px; }
     button { background: #0088cc; color: #fff; border: none; padding: 14px; font-size: 16px; font-weight: bold; border-radius: 10px; width: 100%; margin-top: 15px; }
+    button:disabled { background: #555; }
     #msg { margin-top: 15px; font-size: 13px; color: #4caf50; }
   </style>
 </head>
 <body>
   <div class="box">
     <h3>📺 Tonton Video Iklan</h3>
-    <p>Tonton video sampai habis untuk dapat hadiah Rp50.</p>
+    <p>Tonton iklan sampai habis untuk dapat hadiah Rp50.</p>
     <button id="btn" onclick="putar()">▶️ Putar Video Sekarang</button>
     <div id="msg"></div>
   </div>
@@ -28,18 +30,42 @@
       tg.ready(); tg.expand();
       window.Ad = window.Adsgram.init({ blockId: "64886" });
     };
-    const kode = new URLSearchParams(window.location.search).get('kode');
+
+    function klaimBerhasil() {
+      document.getElementById('msg').style.color = "#4caf50";
+      document.getElementById('msg').innerText = "✅ Selesai! Mengklaim saldo...";
+      window.Telegram.WebApp.sendData("klaim_sukses");
+    }
+
     function putar() {
       const btn = document.getElementById('btn');
       const msg = document.getElementById('msg');
-      btn.disabled = true; btn.innerText = "Memuat iklan..."; msg.innerText = "";
+      btn.disabled = true;
+      btn.innerText = "Memuat iklan...";
+      msg.innerText = "";
+
+      // 1. Coba putar iklan utama (Adsgram)
       window.Ad.show().then(() => {
-        msg.innerText = "✅ Selesai! Mengklaim saldo...";
-        window.Telegram.WebApp.sendData(kode || "klaim_sukses");
+        klaimBerhasil();
       }).catch(() => {
-        msg.style.color = "#ff5252";
-        msg.innerText = "❌ Iklan gagal dimuat atau ditutup. Coba lagi.";
-        btn.disabled = false; btn.innerText = "▶️ Coba Lagi";
+        // 2. Jika Adsgram kosong/jeda, otomatis alihkan ke Monetag!
+        msg.style.color = "#ffeb3b";
+        msg.innerText = "Memutar server iklan cadangan...";
+        if (typeof window.show_12471316 === 'function') {
+          window.show_12471316().then(() => {
+            klaimBerhasil();
+          }).catch(() => {
+            msg.style.color = "#ff5252";
+            msg.innerText = "❌ Iklan ditutup sebelum selesai atau server penuh. Coba lagi.";
+            btn.disabled = false;
+            btn.innerText = "▶️ Coba Lagi";
+          });
+        } else {
+          msg.style.color = "#ff5252";
+          msg.innerText = "❌ Server iklan sedang sibuk. Coba lagi sebentar.";
+          btn.disabled = false;
+          btn.innerText = "▶️ Coba Lagi";
+        }
       });
     }
   </script>
