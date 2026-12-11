@@ -1,87 +1,48 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tonton Iklan - Cuan Telegram</title>
-  <script src="https://telegram.org"></script>/js/telegram-web-app.js
-  <script src="https://adsgram.ai"></script>
+  <title>Tonton Iklan</title>
+  <script>
+    document.write('<scr'+'ipt src="https://tele'+'gram.org/js/telegram-web-app.js"></scr'+'ipt>');
+    document.write('<scr'+'ipt src="https://sad.ads'+'gram.ai/js/sad.min.js"></scr'+'ipt>');
+  </script>
   <style>
-    body {
-      font-family: sans-serif;
-      background: #121212;
-      color: #ffffff;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      height: 100vh;
-      margin: 0;
-      padding: 20px;
-      text-align: center;
-    }
-    .card {
-      background: #1e1e1e;
-      padding: 28px 22px;
-      border-radius: 16px;
-      max-width: 340px;
-      width: 100%;
-    }
-    button {
-      background: #0088cc;
-      color: white;
-      border: none;
-      padding: 15px 24px;
-      font-size: 16px;
-      font-weight: bold;
-      border-radius: 12px;
-      width: 100%;
-      margin-top: 16px;
-    }
-    button:disabled { background: #555; }
-    #status { margin-top: 15px; font-size: 13px; color: #4caf50; }
+    body { font-family: sans-serif; background: #121212; color: #fff; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; text-align: center; }
+    .box { background: #1e1e1e; padding: 25px; border-radius: 15px; width: 85%; max-width: 320px; }
+    button { background: #0088cc; color: #fff; border: none; padding: 14px; font-size: 16px; font-weight: bold; border-radius: 10px; width: 100%; margin-top: 15px; }
+    #msg { margin-top: 15px; font-size: 13px; color: #4caf50; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h2>📺 Tonton Video Iklan</h2>
-    <p>Tonton video iklan sampai selesai untuk mendapatkan hadiah saldo Rp50.</p>
-    <button id="btn-iklan" onclick="mulaiIklan()">▶️ Putar Video Sekarang</button>
-    <div id="status"></div>
+  <div class="box">
+    <h3>📺 Tonton Video Iklan</h3>
+    <p>Tonton video sampai habis untuk dapat hadiah Rp50.</p>
+    <button id="btn" onclick="putar()">▶️ Putar Video Sekarang</button>
+    <div id="msg"></div>
   </div>
-
   <script>
-    const tg = window.Telegram.WebApp;
-    tg.ready();
-    tg.expand();
-
-    const AdController = window.Adsgram.init({ blockId: "64886" });
-    const urlParams = new URLSearchParams(window.location.search);
-    const kodeKlaim = urlParams.get('kode');
-
-    function mulaiIklan() {
-      const btn = document.getElementById('btn-iklan');
-      const status = document.getElementById('status');
-      btn.disabled = true;
-      btn.innerText = "Memuat video...";
-      status.innerText = "";
-
-      AdController.show().then((result) => {
-        status.innerText = "✅ Iklan selesai! Mengklaim saldo...";
-        if (kodeKlaim) {
-          tg.openTelegramLink("https://t.me" + kodeKlaim);
-          setTimeout(() => tg.close(), 1000);
-        } else {
-          status.innerText = "✅ Iklan selesai ditonton!";
-          btn.disabled = false;
-          btn.innerText = "▶️ Putar Video Lagi";
+    window.onload = function() {
+      const tg = window.Telegram.WebApp;
+      tg.ready(); tg.expand();
+      window.Ad = window.Adsgram.init({ blockId: "64886" });
+    };
+    const kode = new URLSearchParams(window.location.search).get('kode');
+    function putar() {
+      const btn = document.getElementById('btn');
+      const msg = document.getElementById('msg');
+      btn.disabled = true; btn.innerText = "Memuat iklan..."; msg.innerText = "";
+      window.Ad.show().then(() => {
+        msg.innerText = "✅ Selesai! Mengklaim saldo...";
+        if (kode) {
+          window.Telegram.WebApp.openTelegramLink("https://t." + "me/cuannonton2026_bot?start=" + kode);
+          setTimeout(() => window.Telegram.WebApp.close(), 1000);
         }
-      }).catch((result) => {
-        status.style.color = "#ff5252";
-        status.innerText = "❌ Video ditutup sebelum selesai atau iklan belum siap. Coba lagi.";
-        btn.disabled = false;
-        btn.innerText = "▶️ Coba Lagi";
+      }).catch(() => {
+        msg.style.color = "#ff5252";
+        msg.innerText = "❌ Iklan gagal dimuat atau ditutup. Coba lagi.";
+        btn.disabled = false; btn.innerText = "▶️ Coba Lagi";
       });
     }
   </script>
