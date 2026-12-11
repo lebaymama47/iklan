@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tonton Iklan</title>
+  <title>Cuan Nonton Iklan</title>
   <script>
     var p1 = "https://tele" + "gram.org/js/telegram-web-app.js";
     var p2 = "https://sad.ads" + "gram.ai/js/sad.min.js";
@@ -14,18 +13,82 @@
     document.write('<scr'+'ipt src="' + p3 + '" data-zone="12471316" data-sdk="show_12471316"></scr'+'ipt>');
   </script>
   <style>
-    body { font-family: sans-serif; background: #121212; color: #fff; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; text-align: center; }
-    .box { background: #1e1e1e; padding: 25px; border-radius: 15px; width: 85%; max-width: 320px; }
-    button { background: #0088cc; color: #fff; border: none; padding: 15px; font-size: 16px; font-weight: bold; border-radius: 10px; width: 100%; margin-top: 15px; }
-    button:disabled { background: #555; }
-    #btn-klaim { background: #28a745; display: none; }
-    #msg { margin-top: 15px; font-size: 14px; color: #4caf50; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1a2a4a 0%, #0d1117 100%);
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    .card {
+      background: rgba(30, 36, 50, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 32px 24px;
+      border-radius: 24px;
+      width: 100%;
+      max-width: 340px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+    .icon-badge {
+      width: 68px;
+      height: 68px;
+      background: linear-gradient(135deg, #0088cc, #00c6ff);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      margin: 0 auto 18px;
+      box-shadow: 0 10px 20px rgba(0, 136, 204, 0.35);
+    }
+    h2 { margin: 0 0 8px; font-size: 21px; font-weight: 700; }
+    .reward-pill {
+      display: inline-block;
+      background: rgba(40, 167, 69, 0.15);
+      border: 1px solid #28a745;
+      color: #4ade80;
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    p { color: #9ca3af; font-size: 14px; line-height: 1.5; margin: 0 0 22px; }
+    button {
+      background: linear-gradient(135deg, #0088cc, #00a8ff);
+      color: #ffffff;
+      border: none;
+      padding: 16px;
+      font-size: 16px;
+      font-weight: 700;
+      border-radius: 14px;
+      width: 100%;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 136, 204, 0.3);
+      transition: transform 0.15s;
+    }
+    button:active { transform: scale(0.97); }
+    button:disabled { background: #374151; box-shadow: none; color: #9ca3af; }
+    #btn-klaim {
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      box-shadow: 0 8px 20px rgba(34, 197, 94, 0.35);
+      display: none;
+    }
+    #msg { margin-top: 16px; font-size: 13px; font-weight: 500; min-height: 20px; }
   </style>
 </head>
 <body>
-  <div class="box">
-    <h3>📺 Tonton Video Iklan</h3>
-    <p>Tonton iklan sampai habis untuk dapat hadiah saldo Rp50.</p>
+  <div class="card">
+    <div class="icon-badge">🎬</div>
+    <h2>Tugas Menonton Iklan</h2>
+    <div class="reward-pill">💵 Hadiah: +Rp50 / Video</div>
+    <p>Tonton video iklan sampai durasi selesai untuk mengklaim saldo otomatis ke akunmu.</p>
     <button id="btn" onclick="putar()">▶️ Putar Video Sekarang</button>
     <button id="btn-klaim" onclick="klaimSekarang()">💰 KLAIM SALDO +RP50</button>
     <div id="msg"></div>
@@ -43,15 +106,15 @@
     function selesaiNonton() {
       document.getElementById('btn').style.display = "none";
       document.getElementById('btn-klaim').style.display = "block";
-      document.getElementById('msg').style.color = "#4caf50";
-      document.getElementById('msg').innerText = "✅ Selesai! Tekan tombol hijau di atas untuk ambil saldo.";
+      document.getElementById('msg').style.color = "#4ade80";
+      document.getElementById('msg').innerText = "✅ Iklan selesai! Tekan tombol hijau di atas untuk ambil saldo.";
     }
 
     function putar() {
       const btn = document.getElementById('btn');
       const msg = document.getElementById('msg');
       btn.disabled = true;
-      btn.innerText = "Memuat iklan...";
+      btn.innerText = "⏳ Memuat video...";
       msg.innerText = "";
 
       if (window.Adsgram) {
@@ -67,19 +130,19 @@
     }
 
     function jalankanCadangan(btn, msg) {
-      msg.style.color = "#ffeb3b";
-      msg.innerText = "Memutar server iklan cadangan...";
+      msg.style.color = "#facc15";
+      msg.innerText = "🔄 Menghubungkan ke server cadangan...";
       if (typeof window.show_12471316 === 'function') {
         window.show_12471316().then(() => {
           selesaiNonton();
         }).catch(() => {
-          msg.style.color = "#ff5252";
-          msg.innerText = "❌ Iklan ditutup sebelum selesai. Coba lagi.";
+          msg.style.color = "#f87171";
+          msg.innerText = "❌ Video ditutup sebelum habis. Tekan tombol untuk coba lagi.";
           btn.disabled = false;
           btn.innerText = "▶️ Coba Lagi";
         });
       } else {
-        msg.style.color = "#ff5252";
+        msg.style.color = "#f87171";
         msg.innerText = "❌ Server iklan sedang sibuk. Coba lagi sebentar.";
         btn.disabled = false;
         btn.innerText = "▶️ Coba Lagi";
