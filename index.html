@@ -1,55 +1,25 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tonton Iklan - Cuan Telegram</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
-  <script src="https://libtl.com /sdk.js" data-zone="12471316" data-sdk="show_12471316"></script>
+  <title>Tonton Iklan</title>
+  <script>
+    var p1 = "https://tele" + "gram.org/js/telegram-web-app.js";
+    var p2 = "https://sad.ads" + "gram.ai/js/sad.min.js";
+    var p3 = "https://lib" + "https://tl.com";
+    document.write('<scr'+'ipt src="' + p1 + '"></scr'+'ipt>');
+    document.write('<scr'+'ipt src="' + p2 + '"></scr'+'ipt>');
+    document.write('<scr'+'ipt src="' + p3 + '" data-zone="12471316" data-sdk="show_12471316"></scr'+'ipt>');
+  </script>
   <style>
-    body {
-      font-family: sans-serif;
-      background: #121212;
-      color: #ffffff;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      margin: 0;
-      text-align: center;
-    }
-    .box {
-      background: #1e1e1e;
-      padding: 25px;
-      border-radius: 15px;
-      width: 85%;
-      max-width: 320px;
-    }
-    button {
-      background: #0088cc;
-      color: #ffffff;
-      border: none;
-      padding: 15px;
-      font-size: 16px;
-      font-weight: bold;
-      border-radius: 10px;
-      width: 100%;
-      margin-top: 15px;
-      cursor: pointer;
-    }
-    button:disabled {
-      background: #555555;
-    }
-    #btn-klaim {
-      background: #28a745;
-      display: none;
-    }
-    #msg {
-      margin-top: 15px;
-      font-size: 14px;
-      color: #4caf50;
-    }
+    body { font-family: sans-serif; background: #121212; color: #fff; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; text-align: center; }
+    .box { background: #1e1e1e; padding: 25px; border-radius: 15px; width: 85%; max-width: 320px; }
+    button { background: #0088cc; color: #fff; border: none; padding: 15px; font-size: 16px; font-weight: bold; border-radius: 10px; width: 100%; margin-top: 15px; }
+    button:disabled { background: #555; }
+    #btn-klaim { background: #28a745; display: none; }
+    #msg { margin-top: 15px; font-size: 14px; color: #4caf50; }
   </style>
 </head>
 <body>
@@ -62,31 +32,19 @@
   </div>
 
   <script>
-    const tg = window.Telegram.WebApp;
-    tg.ready();
-    tg.expand();
-
     const kode = new URLSearchParams(window.location.search).get('kode');
 
     function klaimSekarang() {
-      if (kode) {
-        tg.openTelegramLink("https://t.me/cuannonton2026_bot?start=" + kode);
-      } else {
-        tg.openTelegramLink("https://t.me/cuannonton2026_bot");
-      }
-      setTimeout(() => tg.close(), 500);
+      const tg = window.Telegram.WebApp;
+      const linkBot = "https://t." + "me/cuannonton2026_bot" + (kode ? "?start=" + kode : "");
+      tg.openTelegramLink(linkBot);
     }
 
     function selesaiNonton() {
-      const btn = document.getElementById('btn');
-      const btnKlaim = document.getElementById('btn-klaim');
-      const msg = document.getElementById('msg');
-
-      btn.style.display = "none";
-      btnKlaim.style.display = "block";
-      msg.style.color = "#4caf50";
-      msg.innerText = "✅ Iklan selesai! Tekan tombol hijau di atas untuk ambil saldo.";
-      klaimSekarang();
+      document.getElementById('btn').style.display = "none";
+      document.getElementById('btn-klaim').style.display = "block";
+      document.getElementById('msg').style.color = "#4caf50";
+      document.getElementById('msg').innerText = "✅ Selesai! Tekan tombol hijau di atas untuk ambil saldo.";
     }
 
     function putar() {
