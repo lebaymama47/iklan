@@ -3,38 +3,92 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tonton Iklan</title>
+  <title>Tonton Iklan - Cuan Telegram</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
-  <script src="https://libtl.com/sdk.js" data-zone="12471316" data-sdk="show_12471316"></script>
+  <script src="https://libtl.com /sdk.js" data-zone="12471316" data-sdk="show_12471316"></script>
   <style>
-    body { font-family: sans-serif; background: #121212; color: #fff; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; text-align: center; }
-    .box { background: #1e1e1e; padding: 25px; border-radius: 15px; width: 85%; max-width: 320px; }
-    button { background: #0088cc; color: #fff; border: none; padding: 14px; font-size: 16px; font-weight: bold; border-radius: 10px; width: 100%; margin-top: 15px; }
-    button:disabled { background: #555; }
-    #msg { margin-top: 15px; font-size: 13px; color: #4caf50; }
+    body {
+      font-family: sans-serif;
+      background: #121212;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+    }
+    .box {
+      background: #1e1e1e;
+      padding: 25px;
+      border-radius: 15px;
+      width: 85%;
+      max-width: 320px;
+    }
+    button {
+      background: #0088cc;
+      color: #ffffff;
+      border: none;
+      padding: 15px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 10px;
+      width: 100%;
+      margin-top: 15px;
+      cursor: pointer;
+    }
+    button:disabled {
+      background: #555555;
+    }
+    #btn-klaim {
+      background: #28a745;
+      display: none;
+    }
+    #msg {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #4caf50;
+    }
   </style>
 </head>
 <body>
   <div class="box">
     <h3>📺 Tonton Video Iklan</h3>
-    <p>Tonton iklan sampai habis untuk dapat hadiah Rp50.</p>
+    <p>Tonton iklan sampai habis untuk dapat hadiah saldo Rp50.</p>
     <button id="btn" onclick="putar()">▶️ Putar Video Sekarang</button>
+    <button id="btn-klaim" onclick="klaimSekarang()">💰 KLAIM SALDO +RP50</button>
     <div id="msg"></div>
   </div>
+
   <script>
     const tg = window.Telegram.WebApp;
     tg.ready();
     tg.expand();
-        function klaimBerhasil() {
-      document.getElementById('msg').style.color = "#4caf50";
-      document.getElementById('msg').innerText = "✅ Selesai! Mengklaim saldo...";
-      const kode = new URLSearchParams(window.location.search).get('kode');
+
+    const kode = new URLSearchParams(window.location.search).get('kode');
+
+    function klaimSekarang() {
       if (kode) {
-        tg.openTelegramLink("https://t." + "me/cuannonton2026_bot?start=" + kode);
-        setTimeout(() => tg.close(), 800);
+        tg.openTelegramLink("https://t.me/cuannonton2026_bot?start=" + kode);
+      } else {
+        tg.openTelegramLink("https://t.me/cuannonton2026_bot");
       }
+      setTimeout(() => tg.close(), 500);
     }
+
+    function selesaiNonton() {
+      const btn = document.getElementById('btn');
+      const btnKlaim = document.getElementById('btn-klaim');
+      const msg = document.getElementById('msg');
+
+      btn.style.display = "none";
+      btnKlaim.style.display = "block";
+      msg.style.color = "#4caf50";
+      msg.innerText = "✅ Iklan selesai! Tekan tombol hijau di atas untuk ambil saldo.";
+      klaimSekarang();
+    }
+
     function putar() {
       const btn = document.getElementById('btn');
       const msg = document.getElementById('msg');
@@ -42,11 +96,10 @@
       btn.innerText = "Memuat iklan...";
       msg.innerText = "";
 
-      // 1. Coba putar iklan utama (Adsgram)
       if (window.Adsgram) {
         const Ad = window.Adsgram.init({ blockId: "64886" });
         Ad.show().then(() => {
-          klaimBerhasil();
+          selesaiNonton();
         }).catch(() => {
           jalankanCadangan(btn, msg);
         });
@@ -56,21 +109,20 @@
     }
 
     function jalankanCadangan(btn, msg) {
-      // 2. Jika Adsgram kosong/gagal, putar iklan cadangan Monetag!
       msg.style.color = "#ffeb3b";
       msg.innerText = "Memutar server iklan cadangan...";
       if (typeof window.show_12471316 === 'function') {
         window.show_12471316().then(() => {
-          klaimBerhasil();
+          selesaiNonton();
         }).catch(() => {
           msg.style.color = "#ff5252";
-          msg.innerText = "❌ Iklan ditutup sebelum selesai atau server penuh. Coba lagi.";
+          msg.innerText = "❌ Iklan ditutup sebelum selesai. Coba lagi.";
           btn.disabled = false;
           btn.innerText = "▶️ Coba Lagi";
         });
       } else {
         msg.style.color = "#ff5252";
-        msg.innerText = "❌ Server iklan sedang memuat. Tunggu 5 detik lalu coba lagi.";
+        msg.innerText = "❌ Server iklan sedang sibuk. Coba lagi sebentar.";
         btn.disabled = false;
         btn.innerText = "▶️ Coba Lagi";
       }
