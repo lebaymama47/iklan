@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tonton Iklan - Cuan Telegram</title>
+  <script src="https://telegram.org"></script>
+  <script src="https://adsgram.ai"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #121212;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    .card {
+      background: #1e1e1e;
+      padding: 28px 22px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      max-width: 340px;
+      width: 100%;
+    }
+    h2 { margin-top: 0; font-size: 20px; }
+    p { color: #b0b0b0; font-size: 14px; line-height: 1.5; }
+    button {
+      background: #0088cc;
+      color: white;
+      border: none;
+      padding: 15px 24px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 12px;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 16px;
+    }
+    button:disabled { background: #555; cursor: not-allowed; }
+    #status { margin-top: 15px; font-size: 13px; color: #4caf50; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>📺 Tonton Video Iklan</h2>
+    <p>Tonton video iklan sampai selesai untuk mendapatkan hadiah saldo Rp50 ke akun bot kamu.</p>
+    <button id="btn-iklan" onclick="mulaiIklan()">▶️ Putar Video Sekarang</button>
+    <div id="status"></div>
+  </div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+
+    // Inisialisasi Adsgram dengan Block ID milikmu
+    const AdController = window.Adsgram.init({ blockId: "64886" });
+
+    // Ambil kode unik dari parameter URL (?kode=...)
+    const urlParams = new URLSearchParams(window.location.search);
+    const kodeKlaim = urlParams.get('kode');
+
+    function mulaiIklan() {
+      const btn = document.getElementById('btn-iklan');
+      const status = document.getElementById('status');
+      btn.disabled = true;
+      btn.innerText = "Memuat video...";
+      status.innerText = "";
+
+      AdController.show().then((result) => {
+        // Video selesai ditonton!
+        status.innerText = "✅ Iklan selesai! Mengklaim saldo...";
+        if (kodeKlaim) {
+          tg.openTelegramLink(`https://t.me{kodeKlaim}`);
+          setTimeout(() => tg.close(), 1000);
+        } else {
+          status.innerText = "✅ Iklan selesai ditonton!";
+          btn.disabled = false;
+          btn.innerText = "▶️ Putar Video Lagi";
+        }
+      }).catch((result) => {
+        // Iklan ditutup sebelum selesai atau belum ada iklan
+        status.style.color = "#ff5252";
+        status.innerText = "❌ Video ditutup sebelum selesai atau iklan belum tersedia. Coba lagi.";
+        btn.disabled = false;
+        btn.innerText = "▶️ Coba Lagi";
+      });
+    }
+  </script>
+</body>
+</html>
